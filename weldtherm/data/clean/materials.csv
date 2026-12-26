@@ -1,6 +1,0 @@
-material,k_w_mk,rho_c_j_m3k,alpha_m2_s,t_melt_c,a1_c,a3_c,source
-Low-carbon / mild steel,40,4.5e6,8.9e-6,1510,727,880,"Kou, Welding Metallurgy 2nd ed. (2003) Ch. 2; A3 mid-range of 850-910 C"
-Grade 690 microalloyed steel (published example),41,4.5e6,9.1e-6,1500,695,,"Poorhaydari et al. 2005: Ts 1500 C as fusion boundary; HAZ outer boundary 695 C (Ae3 from the CCT diagram, used by the authors as the visible HAZ edge); k and rhoC are carbon-steel values (their Table 1 could not be read reliably)"
-S690QL quenched and tempered steel,40,4.5e6,8.9e-6,1510,727,880,"Generic steel values (Kou 2003 Ch. 2); A1/A3 assumed, not measured for this heat"
-SPCC cold-rolled low-carbon steel,40,4.5e6,8.9e-6,1510,727,880,"Generic steel values (Kou 2003 Ch. 2); A1/A3 assumed"
-Carbon steel (generic values),40,4.5e6,8.9e-6,1510,727,880,"Generic steel values (Kou 2003 Ch. 2); A1/A3 assumed"
