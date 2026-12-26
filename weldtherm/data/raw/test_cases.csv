@@ -1,0 +1,9 @@
+case_id,image_file,process,voltage_v,current_a,speed_mm_s,thickness_mm,preheat_c,source
+P1,,GTAW autogenous (eta 0.75),12.2,150,3.66,8,25,"Poorhaydari, Patchett & Ivey, Welding Journal 84(10) 149-s to 155-s (2005), Table 2"
+P2,,GTAW autogenous (eta 0.75),12.2,150,1.22,8,25,"Poorhaydari, Patchett & Ivey, Welding Journal 84(10) 149-s to 155-s (2005), Table 2"
+P3,,GTAW autogenous (eta 0.75),12.2,150,0.732,8,25,"Poorhaydari, Patchett & Ivey, Welding Journal 84(10) 149-s to 155-s (2005), Table 2"
+M2,,GMAW metal-cored wire (eta 0.8),25,200,3.333,12,25,"Thakar et al., High Temp. Mater. Process. 42 (2023) 20220305, doi 10.1515/htmp-2022-0305, Table 6 trial M2 (S690QL; travel 200 mm/min)"
+M10,,GMAW metal-cored wire (eta 0.8),25,220,3.333,12,25,"Thakar et al., High Temp. Mater. Process. 42 (2023) 20220305, doi 10.1515/htmp-2022-0305, Table 6 trial M10 (S690QL; travel 200 mm/min)"
+M8,,GMAW metal-cored wire (eta 0.8),27,240,3.333,12,25,"Thakar et al., High Temp. Mater. Process. 42 (2023) 20220305, doi 10.1515/htmp-2022-0305, Table 6 trial M8 (S690QL; travel 200 mm/min)"
+MM0,,MIG/GMAW conventional (eta 0.8),25,200,8.333,4,25,"Mamat et al., Metals 12 (2022) 315, doi 10.3390/met12020315, Table 3 and Table 4 (plasma current 0 A, SPCC; 50 cm/min)"
+SAW1,,SAW (eta 1.0),28,600,5.1,25,25,"CWB Group, What is the Heat Affected Zone in welding?, Table 1 (representative SAW; plate thickness assumed 25 mm)"

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WeldTherm user manual</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232c0f33'/%3E%3Cclipath/%3E%3Ccircle cx='32' cy='40' r='22' fill='%234c1d6e'/%3E%3Ccircle cx='32' cy='40' r='16' fill='%239d2f73'/%3E%3Ccircle cx='32' cy='40' r='10.5' fill='%23e0573a'/%3E%3Ccircle cx='32' cy='40' r='5.5' fill='%23fbbf24'/%3E%3Crect x='0' y='0' width='64' height='40' fill='%232c0f33'/%3E%3Cpath d='M0 40H64' stroke='%23d9cfe0' stroke-width='1.5'/%3E%3Cpath d='M40 14 L33 36' stroke='%23e5e7eb' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='37' r='4' fill='%23fff4c2'/%3E%3C/svg%3E">
+<style>
+:root { --plum:#55284b; --plum2:#9c4689; --act:#4338ca; --ink:#1a1d22; --ink2:#4b5160; --line:#e6e0e6; --ok:#15803d; --wa:#b45309; --er:#b91c1c; }
+* { box-sizing:border-box; }
+body { margin:0; font:15px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:#f6f4f7; }
+header.mh { background:linear-gradient(90deg,#2c0f33,#4a1a4f); color:#fff; }
+header.mh .in { max-width:1060px; margin:0 auto; padding:18px 24px; display:flex; align-items:center; gap:16px; }
+.mLogo { width:56px; height:56px; flex:none; }
+header.mh h1 { margin:0; font:700 26px/1.15 Georgia,"Times New Roman",serif; } header.mh h1 span { background:linear-gradient(90deg,#fcd34d,#f472b6 70%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+header.mh p { margin:2px 0 0; color:#f1dcea; font-size:14px; }
+header.mh .back { margin-left:auto; color:#fff; text-decoration:none; border:1.5px solid rgba(245,208,254,.6); padding:7px 14px; border-radius:999px; font-weight:600; font-size:14px; white-space:nowrap; }
+main { max-width:1060px; margin:0 auto; padding:22px 24px 60px; }
+nav.toc { background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px 18px; display:flex; flex-wrap:wrap; gap:6px 18px; font-size:14px; }
+nav.toc a { color:var(--plum); text-decoration:none; font-weight:600; } nav.toc b { width:100%; color:var(--ink2); font-size:12px; letter-spacing:.06em; text-transform:uppercase; }
+section { background:#fff; border:1px solid var(--line); border-radius:16px; padding:20px 24px; margin-top:16px; }
+h2 { margin:0 0 10px; font-size:21px; color:var(--plum); display:flex; align-items:center; gap:10px; } h2 .n { display:inline-grid; place-items:center; width:30px; height:30px; border-radius:50%; background:var(--plum); color:#fff; font-size:15px; flex:none; }
+h3 { margin:18px 0 6px; font-size:16.5px; color:var(--ink); }
+p { margin:6px 0 10px; } ul, ol { margin:6px 0 10px; padding-left:22px; } li { margin:3px 0; }
+table { width:100%; border-collapse:collapse; font-size:13.5px; margin:8px 0 12px; }
+th, td { text-align:left; vertical-align:top; padding:6px 8px; border-bottom:1px solid var(--line); }
+thead th { border-top:1.5px solid var(--ink); border-bottom:1px solid var(--ink); font-weight:700; background:#faf8fb; } tbody tr:last-child td { border-bottom:1.5px solid var(--ink); }
+td.u { white-space:nowrap; color:var(--ink2); }
+figure { margin:10px 0 14px; } figure img { display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:10px; box-shadow:0 4px 14px rgba(42,16,48,.08); }
+figcaption { font-size:12.5px; color:var(--ink2); margin-top:6px; }
+.two { display:grid; grid-template-columns:1fr 1fr; gap:14px 22px; align-items:start; } .two > figure { margin-top:0; }
+.steps { counter-reset:s; list-style:none; padding:0; } .steps > li { counter-increment:s; position:relative; padding-left:38px; margin:10px 0; }
+.steps > li::before { content:counter(s); position:absolute; left:0; top:0; width:26px; height:26px; border-radius:50%; background:var(--act); color:#fff; display:grid; place-items:center; font-weight:700; font-size:13px; }
+.k { display:inline-block; border:1.5px solid #a5b4fc; color:var(--act); background:#eef0ff; border-radius:7px; padding:0 7px; font-weight:600; font-size:13.5px; white-space:nowrap; }
+.tag { display:inline-block; border-radius:6px; padding:0 7px; font-size:12.5px; font-weight:700; } .tag.ok { background:#e2f3e8; color:#14532d; } .tag.wa { background:#fdf0d5; color:#7c4a03; } .tag.er { background:#fde2df; color:#8f1d12; } .tag.in { background:#eef0ff; color:#3730a3; }
+.note { border-left:4px solid var(--wa); background:#fff8ec; padding:10px 14px; border-radius:8px; font-size:14px; }
+.tip { border-left:4px solid var(--act); background:#f3f4ff; padding:10px 14px; border-radius:8px; font-size:14px; }
+code { background:#f3eff3; padding:1px 6px; border-radius:5px; font-size:13px; }
+.url { font-weight:700; color:var(--act); word-break:break-all; }
+.explore { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:16px; } .explore article { border:1px solid var(--line); border-radius:12px; padding:12px 14px; } .explore h4 { margin:0 0 4px; color:var(--plum); }
+.web-badge { font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:#fff; background:var(--act); border-radius:999px; padding:2px 9px; vertical-align:middle; margin-left:8px; }
+footer { max-width:1060px; margin:0 auto; padding:0 24px 40px; color:var(--ink2); font-size:13px; }
+@media (max-width:760px) { .two { grid-template-columns:1fr; } header.mh .back { display:none; } main { padding:14px; } section { padding:16px; } }
+@page { size:A4; margin:12mm 13mm 13mm; }
+@media print {
+  body { background:#fff; font-size:9.4pt; line-height:1.42; } header.mh { background:#2c0f33 !important; -webkit-print-color-adjust:exact; print-color-adjust:exact; } header.mh .in { padding:8px 4mm; } .mLogo { width:40px; height:40px; } header.mh h1 { font-size:18pt; } header.mh .back, nav.toc, .web-only, footer .web-only { display:none !important; }
+  main { padding:0; max-width:none; } section { border:0; border-radius:0; padding:0; margin-top:9px; } h2 { font-size:13pt; margin-bottom:4px; break-after:avoid; } h2 .n { width:20px; height:20px; font-size:10pt; } h3 { font-size:10.5pt; margin:8px 0 3px; break-after:avoid; }
+  table { font-size:8.4pt; margin:4px 0 6px; } th, td { padding:2.5px 5px; } figure { margin:5px 0 7px; break-inside:avoid; } figure img { box-shadow:none; border-radius:4px; } figcaption { font-size:8pt; margin-top:2px; }
+  .two { gap:6px 12px; } .pr-small img { max-height:52mm; width:auto; max-width:100%; margin:0 auto; } .pr-tiny img { max-height:44mm; width:auto; max-width:100%; }
+  .steps > li { margin:4px 0; padding-left:26px; } .steps > li::before { width:18px; height:18px; font-size:9pt; } * { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .pb { break-before:page; } p { margin:3px 0 5px; } ul, ol { margin:3px 0 5px; } li { margin:1px 0; } .note, .tip { padding:5px 9px; font-size:8.8pt; }
+}
+</style></head><body>
+<header class="mh"><div class="in"><svg class="mLogo" viewBox="0 0 120 120" role="img" aria-label="WeldTherm logo: weld cross-section coloured by peak temperature, the arc above it and a thermal cycle with the t8/5 window">
+      <defs>
+        <radialGradient id="lgB" cx="35%" cy="20%" r="95%"><stop offset="0" stop-color="#5a1f5f"/><stop offset=".6" stop-color="#2c0f33"/><stop offset="1" stop-color="#170819"/></radialGradient>
+        <radialGradient id="lgArc" r="50%"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#fde68a" stop-opacity=".9"/><stop offset="1" stop-color="#fde68a" stop-opacity="0"/></radialGradient>
+        <linearGradient id="lgRod" x1="0" x2="1"><stop offset="0" stop-color="#9aa1ab"/><stop offset=".5" stop-color="#eef0f3"/><stop offset="1" stop-color="#8b929c"/></linearGradient>
+        <linearGradient id="lgPl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2a40"/><stop offset="1" stop-color="#241628"/></linearGradient>
+        <clipPath id="lgR"><rect x="3" y="3" width="114" height="114" rx="26"/></clipPath>
+        <clipPath id="lgP"><rect x="0" y="74" width="120" height="46"/></clipPath>
+      </defs>
+      <rect x="3" y="3" width="114" height="114" rx="26" fill="url(#lgB)"/>
+      <g clip-path="url(#lgR)">
+        <g stroke="#ffffff" stroke-opacity=".06" stroke-width="1"><path d="M3 23H117M3 43H117M3 63H117M23 3V117M43 3V117M63 3V117M83 3V117M103 3V117"/></g>
+        <rect x="0" y="74" width="120" height="46" fill="url(#lgPl)"/>
+        <g clip-path="url(#lgP)">
+          <circle cx="60" cy="74" r="42" fill="#4c1d6e"/><circle cx="60" cy="74" r="33" fill="#9d2f73"/><circle cx="60" cy="74" r="24" fill="#e0573a"/><circle cx="60" cy="74" r="15" fill="#fbbf24"/><circle cx="60" cy="74" r="8" fill="#fff4c2"/>
+          <g fill="none" stroke="#fff" stroke-opacity=".35" stroke-width=".8"><circle cx="60" cy="74" r="42"/><circle cx="60" cy="74" r="33"/><circle cx="60" cy="74" r="24"/><circle cx="60" cy="74" r="15"/></g>
+        </g>
+        <path d="M45 74 Q60 66 75 74Z" fill="#fbbf24"/>
+        <path d="M3 74H45M75 74H117" stroke="#d9cfe0" stroke-width="1.4"/>
+        <path d="M74 30 L63 61" stroke="url(#lgRod)" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="61.5" cy="65" r="12" fill="url(#lgArc)"/>
+        <path d="M12 62 C 18 61, 21 18, 27 18 C 33 18, 40 40, 56 46" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-opacity=".95"/>
+        <rect x="10" y="30" width="48" height="10" fill="#f472b6" fill-opacity=".22"/>
+        <path d="M29 50 V56 M45 50 V56 M29 53 H45" stroke="#fcd34d" stroke-width="2.4"/>
+        <circle cx="27" cy="18.6" r="3.4" fill="#fcd34d"/>
+      </g>
+      <rect x="3" y="3" width="114" height="114" rx="26" fill="none" stroke="#f5d0fe" stroke-opacity=".55" stroke-width="2"/>
+    </svg><div><h1>Weld<span>Therm</span> · user manual</h1><p>Weld thermal simulator: Rosenthal model, HAZ prediction and a check against a real weld section</p></div><a class="back" href="index.html">← Back to the app</a></div></header>
+<main>
+<nav class="toc"><b>Contents</b><a href="#s1">1 What it does</a><a href="#s2">2 How to open it</a><a href="#s3">3 Inputs</a><a href="#s4">4 Outputs</a><a href="#s5">5 Worked example</a><a href="#s6">6 Limitations</a><a href="#s7">7 Troubleshooting</a><a href="#s8">8 Upload format</a><a href="#s9">Explore further</a><a href="manual/WeldTherm_User_Manual.pdf">PDF version</a></nav>
+
+<section id="s1"><h2><span class="n">1</span>What the app does</h2>
+<p>WeldTherm predicts what the heat of a single weld pass does to a steel plate. From the process, arc voltage, current, travel speed, plate thickness, preheat and (optionally) the steel's chemistry, it solves Rosenthal's moving-heat-source equations (thick-plate 3-D and thin-plate 2-D) and reports the <b>fusion-zone (FZ) width</b>, the <b>heat-affected-zone (HAZ) width</b> and its sub-zones, the <b>cooling time t₈/₅</b> (EN 1011-2), the likely <b>microstructure and hardness</b>, and a plain-language <b>verdict</b> against your limits. It then lets you <b>upload an etched cross-section</b> with a ruler, measure the FZ and HAZ by clicking, and compare measured against predicted with the percentage difference. Every result is written in words as well as colour, and every number has its unit.</p></section>
+
+<section id="s2"><h2><span class="n">2</span>How to open it</h2>
+<p>Open the website address given in <code>URL.txt</code><span class="web-only"> (this copy is served from <span class="url" id="here">this site</span>)</span> in any current browser (Chrome, Edge, Firefox, Safari), on a computer or a phone. Nothing is installed and no account is needed; all calculations run in the browser, and uploaded photos never leave your computer.</p>
+<div class="tip"><b>First time?</b> At the top of the page, press <span class="k">Start the guided tour</span>. The page then sets up a weld, runs it and opens every part by itself while a caption explains it (about 3 minutes); each caption types itself out. The bar at the top has <b>Pause</b>, and ✕ ends the tour. The tour button is shown only while you are on the set-up stage.</div>
+<figure class="pr-small"><img src="manual/img/m01_home.jpg" alt="The opening screen: the guided-tour banner, the four stages (Choose · Weld and watch · Understand · Check a real weld) and the always-visible model limits." loading="lazy"><figcaption>The opening screen: the guided-tour banner, the four stages (Choose · Weld and watch · Understand · Check a real weld) and the always-visible model limits.</figcaption></figure>
+<p><b>Colour code used everywhere:</b> <span class="tag in">indigo</span> = needs your input (boxes, buttons and the question you are on) · <span class="tag ok">green</span> = done or acceptable · <span class="tag wa">amber</span> = check · <span class="tag er">red</span> = a mistake or an unacceptable result. Colours are always repeated in words.</p></section>
+
+<section id="s3"><h2><span class="n">3</span>Inputs: meaning, unit and allowed range</h2>
+<p>Step 1 asks four questions in order; each folds to a green line when answered (click <span class="k">Change ✎</span> to reopen). Welding settings are then on the bench in step 2.</p>
+<table><thead><tr><th>Input</th><th>Meaning</th><th>Unit</th><th>Allowed (usual)</th></tr></thead><tbody>
+<tr><td>Process</td><td>Sets the arc efficiency η (share of V·I that enters the plate, EN 1011-1) and a typical start</td><td class="u">–</td><td>GTAW 0.6 · SMAW 0.8 · GMAW 0.8 · FCAW 0.8 · SAW 1.0 · PAW 0.6 · Other: type η</td></tr>
+<tr><td>Arc efficiency η</td><td>Only for <i>Other</i></td><td class="u">–</td><td>0.3–1.0</td></tr>
+<tr><td>Steel</td><td>Chemistry gives Ac1, Ac3, Ms (Andrews) and CE(IIW); <i>Plain mild steel</i> uses A₁ 727, A₃ 880 °C. <i>My own steel</i>: type wt % from the mill certificate</td><td class="u">wt %</td><td>C 0–0.8, Mn 0–2, Si, Cr, Ni, Mo, Cu, V</td></tr>
+<tr><td>Plate thickness g</td><td>Decides thick (3-D) or thin (2-D) heat flow</td><td class="u">mm</td><td>1–60</td></tr>
+<tr><td>t₈/₅ window</td><td>Shortest and longest acceptable cooling time 800→500 °C. <span class="k">Use these values</span> fills the reference for your steel</td><td class="u">s</td><td>typical 5–25</td></tr>
+<tr><td>Largest HAZ</td><td>Your limit on the HAZ width, one side</td><td class="u">mm</td><td>&gt; 0</td></tr>
+<tr><td>Arc voltage V</td><td>Read on the power source</td><td class="u">V</td><td>8–40 (GTAW 8–20, SMAW 18–32, GMAW 16–36)</td></tr>
+<tr><td>Current I</td><td>Average welding current</td><td class="u">A</td><td>30–450 (GTAW 30–300, SMAW 50–350, GMAW 80–450)</td></tr>
+<tr><td>Travel speed v</td><td>1 mm/s = 6 cm/min; zero is refused</td><td class="u">mm/s</td><td>0.3–15 (GTAW 0.5–6, GMAW 2–15)</td></tr>
+<tr><td>Preheat T₀</td><td>Plate temperature before welding</td><td class="u">°C</td><td>0–300</td></tr>
+<tr><td>Advanced: k, ρC, Tm, A₁, A₃</td><td>Thermal conductivity, heat capacity, melting point, critical temperatures (defaults for steel from Kou)</td><td class="u">W/m·K, MJ/m³·K, °C</td><td>10–80 · 2–7 · 1200–1600 · 650–800 · 750–1000</td></tr>
+<tr><td>Check page</td><td>A JPG/PNG section, two scale clicks plus the known distance, two FZ clicks, two HAZ clicks</td><td class="u">px, mm</td><td>see section 8</td></tr>
+</tbody></table>
+<div class="two"><figure class="pr-tiny"><img src="manual/img/m02_q1.jpg" alt="Question 1: pick the process; the card on the right shows its efficiency and typical heat input." loading="lazy"><figcaption>Question 1: pick the process; the card on the right shows its efficiency and typical heat input.</figcaption></figure><figure class="pr-tiny"><img src="manual/img/m05_q4.jpg" alt="Question 4: limits on t₈/₅ and the HAZ, with reference values worked out for your steel, process, plate and preheat." loading="lazy"><figcaption>Question 4: limits on t₈/₅ and the HAZ, with reference values worked out for your steel, process, plate and preheat.</figcaption></figure></div>
+</section>
+
+<section id="s4"><h2><span class="n">4</span>Outputs: what each shows and how to read it</h2>
+<table><thead><tr><th>Output</th><th>Where</th><th>How to read it</th></tr></thead><tbody>
+<tr><td>Live views (top, side, 3-D)</td><td>Step 2</td><td>Plate coloured by temperature as the arc travels; zone colours fixed and named in the key below the views. The weld plays once, then <b>Weld again</b> replays it.</td></tr>
+<tr><td>Front view (section A–B)</td><td>Step 2</td><td>The cross-section: FZ, coarse-grained (CG), fine-grained (FG) and intercritical (IC) HAZ. Drag the thermocouple to read temperature and the phase forming at that spot.</td></tr>
+<tr><td>Verdict</td><td>Step 2</td><td><span class="tag ok">Good</span> / <span class="tag wa">Risky</span> / <span class="tag er">Bad</span> with each reason (t₈/₅, HAZ width, CGHAZ hardness, penetration) and what to change.</td></tr>
+<tr><td>Weld passport</td><td>Top strip</td><td>Your settings in one line and the heat input, HAZ, t₈/₅ bar against your window and a risk dot. Click the left half to return to the bench.</td></tr>
+<tr><td>Instruments</td><td>Tab</td><td>Net heat input (kJ/mm), t₈/₅ dial, HAZ ruler (mm, one side), heat-flow model (thick/thin, τ).</td></tr>
+<tr><td>Weld properties</td><td>Tab</td><td>Hardness (HV), cold-cracking risk, toughness, HAZ strength, distortion, penetration, cooling rate, productivity, each with “Change it with”.</td></tr>
+<tr><td>What do you want?</td><td>Tab</td><td>Tick needs (no cracking, tough, narrow HAZ, fast); it searches current, speed and preheat and offers a setting to apply.</td></tr>
+<tr><td>Microstructure</td><td>Tab</td><td>Phase mix (martensite, bainite, ferrite, pearlite) in each zone, from the steel's transformation diagram and your cooling.</td></tr>
+<tr><td>Eight pages</td><td>Step 3</td><td>Heat (isotherms, widths) · Zones (peak T, Fe–C) · Cooling (cycles, t₈/₅, preheat) · Diagrams (TTT) · Studies (one parameter at a time) · Check · Window (best current and speed, top 3 + CSV) · Summary (report data).</td></tr>
+<tr><td>Check result</td><td>Check page</td><td>Measured against predicted FZ and HAZ, % difference, thick–thin bracket, the arc efficiency that would match, likely causes in order.</td></tr>
+</tbody></table>
+<div class="two"><figure class="pr-tiny"><img src="manual/img/m07_views.jpg" alt="Live views: top view (left) and 3-D cut-away (right), with the zone and temperature key underneath." loading="lazy"><figcaption>Live views: top view (left) and 3-D cut-away (right), with the zone and temperature key underneath.</figcaption></figure><figure class="pr-tiny"><img src="manual/img/m13_rail.jpg" alt="Step 3: eight pages laid out along the weld&#x27;s heating and cooling curve. Click a number to open a page." loading="lazy"><figcaption>Step 3: eight pages laid out along the weld's heating and cooling curve. Click a number to open a page.</figcaption></figure></div>
+</section>
+
+<section id="s5"><h2><span class="n">5</span>Worked example</h2>
+<h3>A · Predict: GTAW on 10 mm AISI 1524</h3>
+<ol class="steps">
+<li>In step 1 click <span class="k">GTAW (TIG)</span>, then <span class="k">AISI 1524</span>, keep <span class="k">10 mm</span> and press <span class="k">This thickness ✓</span>.</li>
+<li>In question 4 press <span class="k">Use these values</span>: the window becomes t₈/₅ 7.5–25 s and HAZ ≤ 4.5 mm (7.4 s keeps the CGHAZ under 350 HV for this steel). Press <span class="k">These limits ✓</span>, then the indigo <span class="k">Start welding</span>.</li>
+<li>The typical start (12 V, 120 A, 2 mm/s) gives <b>0.432 kJ/mm</b>, t₈/₅ <b>2.31 s</b>, HAZ 1.65 mm and ≈ 476 HV in the CGHAZ: <span class="tag er">Bad weld</span>, cools too fast. The verdict suggests travelling at most 1 mm/s or preheating.</li>
+<li>Type <b>1.0</b> in <span class="k">Speed</span>: t₈/₅ rises to <b>8.66 s</b> (inside the window), HAZ 2.6 mm (within 4.5 mm), hardness ≈ 328 HV: <span class="tag wa">Risky weld</span>, close to the 350 HV guide. Preheat 100–150 °C would add margin.</li>
+</ol>
+<div class="two"><figure class="pr-tiny"><img src="manual/img/m06_start.jpg" alt="All four answers set: the indigo Start welding bar." loading="lazy"><figcaption>All four answers set: the indigo Start welding bar.</figcaption></figure><figure class="pr-tiny"><img src="manual/img/m08b_fixed.jpg" alt="After lowering the speed to 1.0 mm/s: the verdict and the front view update at once." loading="lazy"><figcaption>After lowering the speed to 1.0 mm/s: the verdict and the front view update at once.</figcaption></figure></div>
+<h3>B · Check against a measured weld (instructor tests 1–6)</h3>
+<ol class="steps">
+<li><b>Upload (test 1):</b> open <span class="k">Check a real weld</span> (4th stage button) and click <span class="k">Choose image</span> or drop a JPG/PNG. To practise, click the drawn example <b>P2</b> (GTAW, 8 mm, Poorhaydari 2005); its settings load on the bench.</li>
+<li><b>Scale (test 2):</b> click the 0 mm and 10 mm marks of the ruler, type <b>10</b> in “Distance between your two clicks” and confirm; the wizard shows px per mm (40.0 px/mm here). Hover the image for a 3× magnifier.</li>
+<li><b>Measure (test 3):</b> click the two fusion lines at the widest point (FZ width), then the fusion line and the etched HAZ edge on one side (HAZ width). <span class="k">Undo click</span> removes the last click.</li>
+<li><b>Predict (test 4):</b> for your own photo, enter its V, I, v, thickness and preheat on the bench (process <i>Other</i> to type η). Predicted edges appear as dashed lines on the photo.</li>
+<li><b>Compare (test 5):</b> read the result: P2 gives FZ 3.87 mm measured against 3.87 mm predicted (+0 %) and HAZ 4.80 mm against 6.43 mm (thin-plate model, +34 %). The 8 mm plate lies between the thick and thin answers (F = 0.56), which explains most of the gap; η ≈ 0.60 would match the HAZ.</li>
+<li><b>Robustness (test 6):</b> type 0 in <span class="k">Speed</span> or clear <span class="k">Current</span>: the cell turns red, the message appears under the bench and the verdict waits for valid settings; nothing crashes.</li>
+</ol>
+<div class="two"><figure class="pr-tiny"><img src="manual/img/m17_measure.jpg" alt="Measuring P2: scale clicks (blue), your FZ (plum) and HAZ (orange) against the model&#x27;s edges (dashed)." loading="lazy"><figcaption>Measuring P2: scale clicks (blue), your FZ (plum) and HAZ (orange) against the model's edges (dashed).</figcaption></figure><figure class="pr-tiny"><img src="manual/img/m18_result.jpg" alt="Check result: scorecard, measured against predicted bars, the matching arc efficiency and the likely causes." loading="lazy"><figcaption>Check result: scorecard, measured against predicted bars, the matching arc efficiency and the likely causes.</figcaption></figure></div>
+</section>
+
+<section id="s6"><h2><span class="n">6</span>Limitations: what not to use it for</h2>
+<ul>
+<li>Point (thick) or line (thin) heat source, constant thermal properties, no latent heat or surface losses, steady state on an infinite plate. Least accurate close to the arc: FZ width and bead shape are approximate; real HAZ widths usually differ by 10–30 %.</li>
+<li>Single pass, bead-on-plate or butt geometry only; no multi-pass tempering, joint restraint, clamps, backing bars or T-joints.</li>
+<li>Hardness and microstructure are estimates (TTT model with Scheil additivity, Maynier equations) for C–Mn and low-alloy steels, not stainless steels, aluminium or other metals.</li>
+<li><b>Advisory only:</b> it is not a qualified welding procedure (WPS/PQR) and does not replace procedure tests, hardness surveys or hydrogen-cracking assessments to the relevant standard.</li>
+</ul></section>
+
+<section id="s7"><h2><span class="n">7</span>Troubleshooting: warnings and what to do</h2>
+<table><thead><tr><th>The app shows</th><th>Meaning</th><th>What to do</th></tr></thead><tbody>
+<tr><td>✎ Enter the current (voltage, speed …)</td><td>A box is empty</td><td>Type a value; the result returns at once.</td></tr>
+<tr><td>✗ Travel speed must be above 0 mm/s …</td><td>Zero or negative value</td><td>Enter a positive value; a stationary arc has no steady-state solution.</td></tr>
+<tr><td>! Outside the GTAW range: 30–300 A</td><td>Value outside the usual range for the process (amber cell)</td><td>Allowed, but check the value or the process.</td></tr>
+<tr><td>Waiting for valid settings</td><td>At least one input is invalid</td><td>Fix the red cells listed under the bench.</td></tr>
+<tr><td>✗ file.pdf: only JPG or PNG images</td><td>Wrong upload type</td><td>Export the section as JPG or PNG.</td></tr>
+<tr><td>Check result: “Large gap between model and weld”</td><td>Difference above 30 %</td><td>Check the scale clicks and inputs first, then read the listed causes (plate thickness, η, etched edge vs A₁).</td></tr>
+<tr><td>Locked question (grey, “Choose a technique first”)</td><td>Questions are answered in order</td><td>Answer the indigo question above it.</td></tr>
+<tr><td>Page looks empty below a choice</td><td>A section is folded</td><td>Click its heading or <span class="k">Change ✎</span>.</td></tr>
+</tbody></table>
+<figure class="pr-tiny web-only"><img src="manual/img/m12_warn.jpg" alt="Robustness: speed 0 and an empty current are marked red, with the messages under the bench." loading="lazy"><figcaption>Robustness: speed 0 and an empty current are marked red, with the messages under the bench.</figcaption></figure>
+</section>
+
+<section id="s8"><h2><span class="n">8</span>Upload file format and template</h2>
+<ul>
+<li><b>File:</b> JPG or PNG (other types are refused with a message). Any size the browser can open; 1000–3000 px wide works best. The photo stays on your computer.</li>
+<li><b>Content:</b> an etched <b>transverse</b> cross-section of the weld, square to the weld line, with a <b>ruler or scale bar</b> in the same plane and the full HAZ visible on at least one side.</li>
+<li><b>Record the parameters</b> for each photo with the template <a href="manual/case_template.csv" download><code>case_template.csv</code></a> (columns: case_id, image_file, process, arc_efficiency, voltage_v, current_a, speed_mm_s, thickness_mm, preheat_c, steel, ruler_length_mm, fz_measured_mm, haz_measured_mm_one_side, source). Enter the same values on the bench before comparing.</li>
+</ul></section>
+
+<section id="s9" class="web-only"><h2>Explore further <span class="web-badge">online</span></h2>
+<p>Ways to use WeldTherm beyond a single prediction.</p>
+<div class="explore">
+<article><h4>Find the safe preheat</h4><p>Pick AISI 4140, then in the <b>What do you want?</b> tab tick <i>No cracking</i>: it searches preheat and speed for a CGHAZ under 350 HV and offers <span class="k">Apply</span>.</p></article>
+<article><h4>Best current and speed</h4><p>Step 3 → <b>Window</b>: every current–speed pair is tested against your limits; the three fastest passing settings stand on a podium with <span class="k">Put on bench</span>, all passing ones download as CSV.</p></article>
+<article><h4>Thick or thin plate?</h4><p>Step 3 → Summary: butterfly bars compare the two models for your weld; plates near the transition thickness lie between them.</p></article>
+<article><h4>What does the steel turn into?</h4><p>The <b>Microstructure</b> tab and the <b>Diagrams</b> page show your cooling curve on the steel's transformation diagram and the phase mix in each zone.</p></article>
+<article><h4>One change at a time</h4><p>Step 3 → <b>Studies</b>: sweep current, speed, voltage, preheat or thickness and see how HAZ width and t₈/₅ follow.</p></article>
+<article><h4>Practise measuring</h4><p>Four drawn sections from four published sources (P2, M10, MM0, SAW1): measure each, then <span class="k">Show the answer</span> to see your measuring error.</p></article>
+<article><h4>Learn the terms</h4><p>The glossary has 61 terms and ten live figures: stress–strain, Vickers hardness, your own HAZ map, thermal cycles, isotherms, residual stress, Hall–Petch, Charpy and martensite fraction.</p></article>
+<article><h4>Every equation</h4><p><span class="k">How it's calculated</span> lists each equation with your numbers substituted and its reference.</p></article>
+</div>
+<div class="two" style="margin-top:14px"><figure class=""><img src="manual/img/m15_window.jpg" alt="Window page: process map, podium of the fastest passing settings and the CSV download." loading="lazy"><figcaption>Window page: process map, podium of the fastest passing settings and the CSV download.</figcaption></figure><figure class=""><img src="manual/img/m10_props.jpg" alt="Weld properties: grouped into will it crack, will it perform, and shape and output." loading="lazy"><figcaption>Weld properties: grouped into will it crack, will it perform, and shape and output.</figcaption></figure></div>
+<div class="two"><figure class=""><img src="manual/img/m11_micro.jpg" alt="Microstructure tab: phases in each zone with drawn micrographs." loading="lazy"><figcaption>Microstructure tab: phases in each zone with drawn micrographs.</figcaption></figure><figure class=""><img src="manual/img/m19_gloss.jpg" alt="Glossary figure: your weld&#x27;s HAZ coloured by peak temperature; hover to read any point." loading="lazy"><figcaption>Glossary figure: your weld's HAZ coloured by peak temperature; hover to read any point.</figcaption></figure></div>
+</section>
+</main>
+<footer><p>WeldTherm · Adnan Mahmood · Data, equations and figures are cited in the app's References list. <span class="web-only">· <a href="index.html">Back to the app</a> · <a href="manual/WeldTherm_User_Manual.pdf">PDF version</a></span></p></footer>
+<script>try { var h=document.getElementById("here"); if (h && location.protocol.indexOf("http")===0) h.textContent = location.origin; } catch(e) {}</script>
+</body></html>

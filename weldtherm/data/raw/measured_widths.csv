@@ -1,0 +1,9 @@
+case_id,fz_measured_mm,haz_measured_mm,t85_measured_s,eta,material,haz_definition,source
+P1,,1.86,1.8,0.75,Grade 690 microalloyed steel (published example),HAZ width one side from etched section,"Poorhaydari et al. 2005, Welding Journal 84(10) 149-s, Tables 2 and 3"
+P2,,4.80,17.2,0.75,Grade 690 microalloyed steel (published example),HAZ width one side from etched section,"Poorhaydari et al. 2005, Welding Journal 84(10) 149-s, Tables 2 and 3"
+P3,,7.40,37.7,0.75,Grade 690 microalloyed steel (published example),HAZ width one side; authors flag it as estimated (HAZ reaches plate bottom),"Poorhaydari et al. 2005, Welding Journal 84(10) 149-s, Tables 2 and 3"
+M2,8.981,1.688,,0.8,S690QL quenched and tempered steel,FZ = bead width W at surface (includes deposited metal); HAZ width as tabulated (side not stated),"Thakar et al. 2023, doi 10.1515/htmp-2022-0305, Table 6"
+M10,9.599,2.213,,0.8,S690QL quenched and tempered steel,FZ = bead width W at surface (includes deposited metal); HAZ width as tabulated (side not stated),"Thakar et al. 2023, doi 10.1515/htmp-2022-0305, Table 6"
+M8,11.466,2.619,,0.8,S690QL quenched and tempered steel,FZ = bead width W at surface (includes deposited metal); HAZ width as tabulated (side not stated),"Thakar et al. 2023, doi 10.1515/htmp-2022-0305, Table 6"
+MM0,9.6,3.5,,0.8,SPCC cold-rolled low-carbon steel,FZ = weld bead size; HAZ width as tabulated (side not stated),"Mamat et al. 2022, Metals 12, 315, Table 4"
+SAW1,,3.1,,1.0,Carbon steel (generic values),HAZ width as tabulated (representative value; side not stated),"CWB Group article, Table 1"

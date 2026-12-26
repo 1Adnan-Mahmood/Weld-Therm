@@ -1,0 +1,2 @@
+case_id,image_file,process,arc_efficiency,voltage_v,current_a,speed_mm_s,thickness_mm,preheat_c,steel,ruler_length_mm,fz_measured_mm,haz_measured_mm_one_side,source
+MY1,my_weld_section.jpg,GMAW,0.8,26,220,6,10,25,AISI 1524,10,,,lab sheet / experiment number
