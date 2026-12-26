@@ -1,0 +1,6 @@
+# For notebooks/analysis.ipynb (the web app itself is static HTML/JS and needs nothing)
+numpy>=1.24
+pandas>=2.0
+scipy>=1.10
+matplotlib>=3.7
+jupyter
